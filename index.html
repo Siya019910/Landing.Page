@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Flexicare | Medical Secure Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --cyan: #00f5d4;
+            --bg-deep: #040d11;
+            --bg-panel: #070f15;
+            --bg-input: rgba(0, 245, 212, 0.04);
+            --border: rgba(0, 245, 212, 0.18);
+            --text-label: rgba(0, 245, 212, 0.7);
+            --error: #ff4060;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: #e8f7f5;
+            font-family: 'Syne', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            position: relative;
+        }
+
+        /* Grid Background */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: linear-gradient(rgba(0,245,212,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,245,212,0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+        }
+
+        .panel {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 450px;
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            clip-path: polygon(0 0, calc(100% - 25px) 0, 100% 25px, 100% 100%, 25px 100%, 0 calc(100% - 25px));
+        }
+
+        .header { padding: 35px 30px 20px; }
+        h1 { font-size: 32px; font-weight: 800; text-transform: uppercase; line-height: 0.9; }
+        h1 span { color: var(--cyan); }
+        .sub-txt { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--text-label); margin-top: 8px; letter-spacing: 1px; }
+
+        .form-body { padding: 0 30px 40px; }
+        .field { margin-bottom: 20px; }
+        
+        label {
+            display: block;
+            font-family: 'Space Mono', monospace;
+            font-size: 9px;
+            color: var(--text-label);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            padding: 14px;
+            color: white;
+            font-family: 'Space Mono', monospace;
+            font-size: 15px;
+            outline: none;
+            clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+        }
+
+        input:focus { border-color: var(--cyan); background: rgba(0,245,212,0.08); }
+
+        /* Styling for the instruction text */
+        .input-hint {
+            font-size: 10px;
+            color: var(--text-label);
+            margin-top: 5px;
+            display: block;
+        }
+
+        button {
+            width: 100%;
+            padding: 18px;
+            background: var(--cyan);
+            color: var(--bg-deep);
+            border: none;
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 15px, 100% 100%, 15px 100%, 0 calc(100% - 15px));
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        button:hover { background: #fff; transform: scale(1.02); }
+        button:disabled { opacity: 0.3; }
+
+        #error-box {
+            color: var(--error);
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            margin-top: 15px;
+            display: none;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<main class="panel">
+    <div class="header">
+        <h1>FLEXI<span>CARE</span></h1>
+        <p class="sub-txt">// SECURE LEAD TERMINAL v2.6</p>
+    </div>
+
+    <div class="form-body">
+        <form id="leadForm">
+            <div class="field">
+                <label>First Name</label>
+                <input type="text" name="firstname" required placeholder="Siyabonga">
+            </div>
+
+            <div class="field">
+                <label>Last Name</label>
+                <input type="text" name="lastname" required placeholder="Thomo">
+            </div>
+
+            <div class="field">
+                <label>Email Address</label>
+                <input type="email" name="email" required placeholder="name@domain.com">
+            </div>
+
+            <div class="field">
+                <label>Phone Number (Required Format: 27...)</label>
+                <!-- Pattern ensures it starts with 27 and has 11 digits total (27 + 9 digits) -->
+                <input type="tel" name="phone" id="phone" 
+                       required 
+                       pattern="^27[0-9]{9}$" 
+                       placeholder="27600426950">
+                <span class="input-hint">Must start with 27 (No '+' or spaces)</span>
+            </div>
+
+            <button type="submit" id="submitBtn">UPLOAD DATA</button>
+            <div id="error-box">ERROR: INVALID PHONE FORMAT</div>
+        </form>
+    </div>
+</main>
+
+<script>
+    const form = document.getElementById('leadForm');
+    const btn = document.getElementById('submitBtn');
+    const errorBox = document.getElementById('error-box');
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        // Reset UI
+        errorBox.style.display = 'none';
+        btn.disabled = true;
+        btn.innerText = "SYNCING...";
+
+        const formData = new FormData(form);
+        const payload = Object.fromEntries(formData.entries());
+
+        try {
+            await fetch('https://returnxdigital.leadbyte.co.uk/integration?slice=69ce407', {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            // Handshake initiated - redirecting to Pixel Trigger page
+            setTimeout(() => {
+                window.location.href = 'thank-you.html';
+            }, 1000);
+
+        } catch (err) {
+            btn.disabled = false;
+            btn.innerText = "RETRY UPLOAD";
+            errorBox.innerText = "CONNECTION FAILED. CHECK NETWORK.";
+            errorBox.style.display = 'block';
+        }
+    });
+</script>
+
+</body>
+</html>

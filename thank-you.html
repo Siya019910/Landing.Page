@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submission Successful | Flexicare Secure</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;800&display=swap" rel="stylesheet">
+    
+    <!-- 1. META PIXEL BASE CODE -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    
+    fbq('init', 'YOUR_PIXEL_ID_HERE'); // <--- REPLACE WITH YOUR ACTUAL PIXEL ID
+    fbq('track', 'PageView');
+    
+    // 2. THE LEAD PIXEL (The Money Event)
+    fbq('track', 'Lead'); 
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=YOUR_PIXEL_ID_HERE&ev=Lead&noscript=1"
+    /></noscript>
+    <!-- END META PIXEL -->
+
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --cyan: #00f5d4;
+            --bg-deep: #040d11;
+            --bg-panel: #070f15;
+            --border: rgba(0, 245, 212, 0.18);
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: #e8f7f5;
+            font-family: 'Syne', sans-serif;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* Tech Background */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: linear-gradient(rgba(0,245,212,0.03) 1px, transparent 1px), 
+                              linear-gradient(90deg, rgba(0,245,212,0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        .success-panel {
+            position: relative;
+            z-index: 2;
+            width: 90%;
+            max-width: 400px;
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            padding: 40px;
+            text-align: center;
+            clip-path: polygon(0 0, calc(100% - 30px) 0, 100% 30px, 100% 100%, 30px 100%, 0 calc(100% - 30px));
+        }
+
+        .check-icon {
+            width: 60px;
+            height: 60px;
+            border: 2px solid var(--cyan);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--cyan);
+            font-size: 30px;
+            box-shadow: 0 0 20px rgba(0, 245, 212, 0.2);
+            animation: pulse 2s infinite;
+        }
+
+        h1 { font-size: 24px; text-transform: uppercase; margin-bottom: 10px; letter-spacing: 2px; }
+        p { font-family: 'Space Mono', monospace; font-size: 12px; color: rgba(0, 245, 212, 0.7); line-height: 1.6; }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0px rgba(0, 245, 212, 0); }
+            50% { transform: scale(1.05); box-shadow: 0 0 20px rgba(0, 245, 212, 0.3); }
+            100% { transform: scale(1); box-shadow: 0 0 0px rgba(0, 245, 212, 0); }
+        }
+
+        .btn-return {
+            margin-top: 30px;
+            display: inline-block;
+            padding: 12px 24px;
+            border: 1px solid var(--cyan);
+            color: var(--cyan);
+            text-decoration: none;
+            font-family: 'Space Mono', monospace;
+            font-size: 10px;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+        .btn-return:hover { background: var(--cyan); color: var(--bg-deep); }
+    </style>
+</head>
+<body>
+
+    <div class="success-panel">
+        <div class="check-icon">✓</div>
+        <h1>Submission<br>Success</h1>
+        <p>// LEAD_STATUS: VERIFIED<br>// ENCRYPTION: ACTIVE<br>// DATA_SYNC: COMPLETE</p>
+        
+        <p style="margin-top: 15px; color: #fff;">A Flexicare specialist will contact you shortly.</p>
+        
+        <a href="index.html" class="btn-return">Return to Terminal</a>
+    </div>
+
+</body>
+</html>
